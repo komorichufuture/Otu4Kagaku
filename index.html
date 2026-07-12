@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>危険物乙4 基礎化学 問題集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3EFE4;
+    --paper:#FBF9F3;
+    --ink:#20241F;
+    --ink-soft:#565A4E;
+    --amber:#E4A430;
+    --amber-dark:#B87F1C;
+    --danger:#B8441C;
+    --safe:#3E7D52;
+    --calc:#2E5F73;
+    --line:#DCD5BF;
+    --stripe-a:#20241F;
+    --stripe-b:#E4A430;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.75;
+    padding-bottom:80px;
+  }
+  .hazard-bar{
+    height:14px;
+    background:repeating-linear-gradient(135deg, var(--stripe-a) 0 18px, var(--stripe-b) 18px 36px);
+  }
+  header{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:36px 20px 28px;
+    text-align:center;
+  }
+  .kicker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    color:var(--amber-dark);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Shippori Mincho', serif;
+    font-size:clamp(24px,5vw,36px);
+    margin:0 0 8px;
+    font-weight:700;
+  }
+  .sub{
+    color:var(--ink-soft);
+    font-size:14px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(251,249,243,.96);
+    backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--line);
+    padding:10px 14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    align-items:center;
+  }
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    cursor:pointer;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .chip.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+  .actions{
+    display:flex;
+    gap:8px;
+    margin-left:auto;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:6px;
+    border:1px solid var(--amber-dark);
+    background:var(--amber);
+    color:var(--ink);
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn.secondary{
+    background:var(--paper);
+    color:var(--ink-soft);
+    border-color:var(--line);
+    font-weight:400;
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:24px 16px 0;
+  }
+  .chapter{
+    margin-bottom:6px;
+  }
+  .chapter-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:8px;
+    margin:28px 0 14px;
+    position:relative;
+    overflow:hidden;
+  }
+  .chapter-head::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(135deg, transparent 0 16px, rgba(228,164,48,.18) 16px 32px);
+    pointer-events:none;
+  }
+  .chapter-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--amber);
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .chapter-title{
+    font-family:'Shippori Mincho', serif;
+    font-size:17px;
+    font-weight:700;
+  }
+  .chapter-count{
+    margin-left:auto;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--bg);
+    opacity:.7;
+  }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  .card summary{
+    list-style:none;
+    cursor:pointer;
+    padding:14px 16px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .card summary::-webkit-details-marker{display:none;}
+  .qnum{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--amber-dark);
+    font-weight:700;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .qtext{
+    flex:1;
+    font-size:15px;
+  }
+  .qtype{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1px 6px;
+    flex-shrink:0;
+    margin-top:2px;
+    white-space:nowrap;
+  }
+  .answer{
+    padding:0 16px 16px 44px;
+    border-top:1px dashed var(--line);
+    margin-top:2px;
+    padding-top:12px;
+  }
+  .answer.correct-o{border-left:4px solid var(--safe);}
+  .answer.correct-x{border-left:4px solid var(--danger);}
+  .answer.correct-calc{border-left:4px solid var(--calc);}
+  .ans-label{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:13px;
+    display:inline-block;
+    margin-bottom:6px;
+  }
+  .ans-label.o{color:var(--safe);}
+  .ans-label.x{color:var(--danger);}
+  .ans-label.calc{color:var(--calc);}
+  .explain{
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  details[open] summary{
+    background:#F5F1E5;
+  }
+  .progress-note{
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin:6px 0 0;
+  }
+  .footer-note{
+    max-width:760px;
+    margin:40px auto 0;
+    padding:20px 16px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    border-top:1px solid var(--line);
+  }
+  .hidden{display:none !important;}
+  @media(max-width:480px){
+    .toolbar{justify-content:flex-start;}
+    .actions{margin-left:0;width:100%;justify-content:flex-end;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hazard-bar"></div>
+<header>
+  <div class="kicker">乙種第4類 ・ 基礎的な物理学及び化学</div>
+  <h1>危険物乙4 基礎化学 問題集</h1>
+  <p class="sub">全80問・解答＆解説付き。問題をタップすると解答が開きます。</p>
+</header>
+
+<div class="hazard-bar"></div>
+
+<div class="toolbar">
+  <button class="chip active" data-filter="all">すべて</button>
+  <button class="chip" data-filter="1">1.状態変化</button>
+  <button class="chip" data-filter="2">2.基礎法則</button>
+  <button class="chip" data-filter="3">3.結合</button>
+  <button class="chip" data-filter="4">4.酸塩基</button>
+  <button class="chip" data-filter="5">5.酸化還元</button>
+  <button class="chip" data-filter="6">6.金属</button>
+  <button class="chip" data-filter="7">7.有機</button>
+  <button class="chip" data-filter="8">8.燃焼</button>
+  <button class="chip" data-filter="9">9.熱量</button>
+  <button class="chip" data-filter="10">10.静電気</button>
+  <div class="actions">
+    <button class="btn secondary" id="toggleAll">解答を全表示</button>
+    <button class="btn" id="randomQuiz">ランダム10問</button>
+  </div>
+</div>
+
+<main id="main"></main>
+<p class="progress-note" id="countNote"></p>
+
+<div class="footer-note">
+  第8章「燃焼理論」（燃焼の三要素・燃焼範囲・引火点と発火点の違い）は乙4全体で最頻出のテーマです。優先的に復習してください。
+</div>
+
+<script>
+const data = [
+{ch:1, title:"物質の状態・変化", items:[
+{q:"物質が固体→液体→気体と変化するのは、分子の熱運動が激しくなるためである。",type:"○×",a:"o",ex:"温度が上がるほど分子運動エネルギーが増し、分子間力を振り切って状態変化する。"},
+{q:"昇華とは、固体が液体を経ずに直接気体になる変化をいう。",type:"○×",a:"o",ex:"ドライアイスやナフタリンが代表例。"},
+{q:"蒸発は物質の表面だけで起こる気化現象であり、沸騰は液体内部からも気化が起こる現象である。",type:"○×",a:"o",ex:"蒸発＝表面現象、沸騰＝内部からも気泡発生。"},
+{q:"融点・沸点は物質固有の値であり、圧力を変えても変化しない。",type:"○×",a:"x",ex:"圧力が下がると沸点は下がる（高山で水が100℃以下で沸騰する等）。"},
+{q:"ある液体の蒸気圧が外圧（大気圧）と等しくなったときの温度を沸点という。",type:"○×",a:"o",ex:"沸点の定義そのもの。"},
+{q:"物理変化とは、物質の種類は変わらず状態や形だけが変わる変化をいう。",type:"○×",a:"o",ex:"例：氷が水になる、蝋が溶ける。"},
+{q:"化学変化とは、物質が別の性質を持つ物質に変わる変化をいい、元の物質には戻らない。",type:"○×",a:"o",ex:"例：ガソリンの燃焼、鉄が錆びる。"},
+{q:"混合物を加熱・冷却して成分ごとに分離する操作を蒸留という。",type:"○×",a:"o",ex:"沸点の差を利用して液体混合物を分離する操作。"},
+{q:"ろ過は、固体と液体の混合物を、ろ紙などを使って分離する操作である。",type:"○×",a:"o",ex:"固液分離の基本操作。"},
+]},
+{ch:2, title:"化学の基礎法則", items:[
+{q:"質量保存の法則とは、化学反応の前後で反応に関わった物質全体の質量は変化しないという法則である。",type:"○×",a:"o",ex:"質量保存の法則（ラボアジエ）。"},
+{q:"定比例の法則とは、同一の化合物中では成分元素の質量比は常に一定であるという法則である。",type:"○×",a:"o",ex:"定比例の法則（プルースト）。"},
+{q:"気体の状態方程式において、温度が一定なら圧力と体積は比例する（ボイルの法則）。",type:"○×",a:"x",ex:"ボイルの法則は「圧力と体積は反比例」が正しい（PV=一定）。"},
+{q:"シャルルの法則とは、圧力一定のとき気体の体積は絶対温度に比例するという法則である。",type:"○×",a:"o",ex:"シャルルの法則の内容として正しい。"},
+{q:"アボガドロの法則によれば、同温・同圧・同体積の気体には、気体の種類によらず同数の分子が含まれる。",type:"○×",a:"o",ex:"アボガドロの法則の定義。"},
+{q:"1molの物質に含まれる粒子の数（アボガドロ数）は、約6.0×10²³個である。",type:"○×",a:"o",ex:"6.02×10²³ /mol（アボガドロ定数）。"},
+{q:"標準状態（0℃、1気圧）で気体1molの体積は、気体の種類によらず約22.4Lである。",type:"○×",a:"o",ex:"標準状態の気体のモル体積として広く用いられる。"},
+{q:"化学反応式の係数比は、反応する物質の質量比をそのまま表す。",type:"○×",a:"x",ex:"係数比が表すのは物質量（モル）比であり、質量比ではない（分子量が異なるため）。"},
+]},
+{ch:3, title:"原子・分子・化学結合", items:[
+{q:"原子は、原子核（陽子・中性子）とその周りを回る電子から構成される。",type:"○×",a:"o",ex:"原子の基本構造。"},
+{q:"原子番号は、原子核内の陽子の数と一致する。",type:"○×",a:"o",ex:"原子番号＝陽子数。"},
+{q:"質量数は、陽子の数と電子の数の和である。",type:"○×",a:"x",ex:"質量数＝陽子数＋中性子数（電子はほぼ質量に寄与しない）。"},
+{q:"同位体（アイソトープ）とは、陽子数は同じで中性子数が異なる原子どうしをいう。",type:"○×",a:"o",ex:"同位体の定義どおり。"},
+{q:"最外殻電子の数が多い原子ほど、一般に反応性が高い。",type:"○×",a:"x",ex:"一般に価電子が少ない（1〜2個）か閉殻に近い原子の方が反応性が高い傾向で、単純に「多いほど高反応性」とは言えない。"},
+{q:"イオン結合は、金属元素と非金属元素の間で、電子の授受によって生じる結合である。",type:"○×",a:"o",ex:"例：塩化ナトリウム（Na⁺とCl⁻）。"},
+{q:"共有結合は、原子どうしが電子を出し合い共有することで生じる結合である。",type:"○×",a:"o",ex:"例：水素分子、有機化合物の多くの結合。"},
+{q:"金属結合は、自由電子が金属原子間を動き回ることで生じる結合であり、電気伝導性の要因となる。",type:"○×",a:"o",ex:"金属光沢・延性・展性・電気伝導性の要因。"},
+{q:"分子間力（ファンデルワールス力）は、共有結合やイオン結合に比べて一般に弱い力である。",type:"○×",a:"o",ex:"分子間力は共有結合・イオン結合より弱い。"},
+{q:"電気陰性度の差が大きい原子間の共有結合ほど、極性が大きくなる。",type:"○×",a:"o",ex:"極性共有結合の考え方。"},
+]},
+{ch:4, title:"酸と塩基", items:[
+{q:"酸とは水溶液中で水素イオン（H⁺）を放出する物質、塩基とは水酸化物イオン（OH⁻）を放出する物質と定義される（アレニウスの定義）。",type:"○×",a:"o",ex:"アレニウスの酸・塩基の定義。"},
+{q:"pHが7未満は酸性、7は中性、7を超えるとアルカリ性（塩基性）を示す。",type:"○×",a:"o",ex:"pHスケールの基本。"},
+{q:"pHの値が1小さくなるごとに、水素イオン濃度は10倍になる。",type:"○×",a:"o",ex:"pHは水素イオン濃度の対数（-log[H⁺]）で定義される。"},
+{q:"塩酸（HCl）や硫酸（H₂SO₄）は強酸に分類される。",type:"○×",a:"o",ex:"ともに水中でほぼ完全に電離する強酸。"},
+{q:"酢酸（CH₃COOH）は強酸に分類される。",type:"○×",a:"x",ex:"酢酸は弱酸（一部しか電離しない）。"},
+{q:"中和反応とは、酸と塩基が反応して塩と水を生じる反応である。",type:"○×",a:"o",ex:"中和反応の定義（例：HCl＋NaOH→NaCl＋H₂O）。"},
+{q:"リトマス紙は、酸性で赤色から青色に変化する。",type:"○×",a:"x",ex:"青色リトマス紙が酸性で赤色に変化する（赤色リトマス紙は塩基性で青に変化）。"},
+{q:"濃硫酸は強い脱水作用・吸湿性を持ち、取り扱いには注意が必要である。",type:"○×",a:"o",ex:"濃硫酸は強い脱水剤・吸湿剤として知られる。"},
+{q:"硝酸は強い酸化作用を持つ酸である。",type:"○×",a:"o",ex:"硝酸は酸化力の強い酸として知られる。"},
+]},
+{ch:5, title:"酸化と還元", items:[
+{q:"酸化とは、物質が酸素と結びつく反応、または水素を失う反応、または電子を失う反応をいう。",type:"○×",a:"o",ex:"酸化の3つの定義（酸素付加・水素喪失・電子喪失）はいずれも正しい。"},
+{q:"還元とは、酸化物から酸素が奪われる反応、または電子を受け取る反応をいう。",type:"○×",a:"o",ex:"還元は酸化の逆の反応。"},
+{q:"酸化と還元は必ず同時に起こる（酸化還元反応）。",type:"○×",a:"o",ex:"一方が酸化されれば他方が還元される、対の反応。"},
+{q:"ある物質を酸化させる働きを持つ物質を酸化剤という。",type:"○×",a:"o",ex:"酸化剤の定義。"},
+{q:"酸化剤は、相手の物質を酸化させると同時に自らは還元される。",type:"○×",a:"o",ex:"酸化剤は自身が還元される（電子を受け取る）。"},
+{q:"過酸化水素・過マンガン酸カリウムは代表的な酸化剤である。",type:"○×",a:"o",ex:"ともに強い酸化剤として知られる。"},
+{q:"燃焼は、可燃物が酸素と結びつく急激な酸化反応の一種である。",type:"○×",a:"o",ex:"燃焼は酸化反応（発熱・発光を伴う急激なもの）。"},
+{q:"金属がさびる（腐食する）現象も酸化反応の一種である。",type:"○×",a:"o",ex:"鉄さびなど、緩やかな酸化反応の例。"},
+]},
+{ch:6, title:"金属の性質", items:[
+{q:"金属は一般に、熱・電気の良導体であり、展性・延性に富む。",type:"○×",a:"o",ex:"金属共通の性質（自由電子の存在による）。"},
+{q:"イオン化傾向が大きい金属ほど、酸化されやすく（陽イオンになりやすく）反応性が高い。",type:"○×",a:"o",ex:"イオン化傾向＝陽イオンへのなりやすさ。"},
+{q:"イオン化傾向の大小関係（一部）は、K＞Ca＞Na＞Mg＞Al＞…＞Cu＞Hg＞Ag＞Pt＞Auの順である。",type:"○×",a:"o",ex:"「借りようかな まああてにするな ひどすぎる借金」等の語呂合わせで知られる順列。"},
+{q:"ナトリウムやカリウムなどアルカリ金属は、水と激しく反応し水素を発生する。",type:"○×",a:"o",ex:"2Na＋2H₂O→2NaOH＋H₂↑ など。"},
+{q:"アルミニウムは表面に緻密な酸化被膜を形成し、内部の腐食を防ぐ性質がある。",type:"○×",a:"o",ex:"不動態（酸化被膜）の形成。"},
+{q:"金や白金はイオン化傾向が小さく、酸化されにくい貴金属である。",type:"○×",a:"o",ex:"貴金属は反応性が低く腐食しにくい。"},
+]},
+{ch:7, title:"有機化合物の基礎", items:[
+{q:"有機化合物とは、炭素を骨格とする化合物の総称であり、一酸化炭素・二酸化炭素などは通常無機物として扱われる。",type:"○×",a:"o",ex:"CO・CO₂・炭酸塩などは例外的に無機物として扱われる。"},
+{q:"炭化水素は、炭素と水素のみからなる化合物の総称である。",type:"○×",a:"o",ex:"炭化水素の定義。"},
+{q:"炭素間がすべて単結合の炭化水素を飽和炭化水素（アルカン）という。",type:"○×",a:"o",ex:"例：メタン、エタン、プロパン。"},
+{q:"炭素間に二重結合を1つ持つ炭化水素をアルケン（オレフィン）という。",type:"○×",a:"o",ex:"例：エチレン、プロピレン。"},
+{q:"ベンゼンのような環状構造を持ち、特有の安定性を示す炭化水素を芳香族炭化水素という。",type:"○×",a:"o",ex:"ベンゼン環を持つ化合物群。"},
+{q:"-OH（ヒドロキシ基）を持つ有機化合物をアルコールという。",type:"○×",a:"o",ex:"アルコールの定義（官能基）。"},
+{q:"メタノール（CH₃OH）やエタノール（C₂H₅OH）はアルコール類の代表例である。",type:"○×",a:"o",ex:"乙4で頻出のアルコール類。"},
+{q:"ケトン基（＞C＝O）を持つ代表的な物質にアセトンがある。",type:"○×",a:"o",ex:"アセトン（CH₃COCH₃）は代表的なケトン。"},
+{q:"エステルは、一般に酸とアルコールが反応してできる化合物で、特有の芳香を持つものが多い。",type:"○×",a:"o",ex:"エステルの一般的性質。"},
+{q:"炭化水素の炭素数が増えるほど、一般に沸点・引火点は低くなる傾向がある。",type:"○×",a:"x",ex:"一般に炭素数（分子量）が増えるほど分子間力が強まり、沸点・引火点は「高く」なる傾向がある。"},
+]},
+{ch:8, title:"燃焼理論", items:[
+{q:"燃焼が起こるためには、可燃物・酸素供給源（支燃物）・点火源（熱源）の3要素が同時に必要である（燃焼の三要素）。",type:"○×",a:"o",ex:"燃焼の三要素（可燃物・酸素供給源・点火源）。"},
+{q:"燃焼の三要素に「燃焼の継続（連鎖反応）」を加えたものを燃焼の四要素という。",type:"○×",a:"o",ex:"三要素＋燃焼の継続（連鎖反応）＝燃焼の四要素という考え方も試験で問われる。"},
+{q:"可燃物の蒸気が空気と混合し、点火源があれば燃焼を起こしうる濃度範囲を燃焼範囲（爆発範囲）という。",type:"○×",a:"o",ex:"燃焼範囲（爆発範囲）の定義。"},
+{q:"燃焼範囲の下限値を下限界（下限）、上限値を上限界（上限）という。",type:"○×",a:"o",ex:"下限界・上限界の定義。"},
+{q:"燃焼範囲が広く、下限値が低い物質ほど、危険性が高いとされる。",type:"○×",a:"o",ex:"燃焼範囲が広く下限値が低いほど、燃焼・爆発の危険性が高い。"},
+{q:"引火点とは、可燃物が空気中で自ら燃え出す最低温度をいう。",type:"○×",a:"x",ex:"これは「発火点」の説明。引火点は「点火源を近づけたときに燃え出すのに十分な濃度の蒸気を発生する最低温度」。"},
+{q:"発火点（着火点）とは、点火源なしに物質自身が発火する最低温度をいう。",type:"○×",a:"o",ex:"発火点の定義。"},
+{q:"一般にガソリンの引火点は常温（20℃前後）よりも低い。",type:"○×",a:"o",ex:"ガソリンの引火点は約-40℃前後とされ、常温より大幅に低い。"},
+{q:"引火点が低い物質ほど、常温付近で可燃性蒸気を発生しやすく危険性が高い。",type:"○×",a:"o",ex:"引火点が低いほど常温で引火しやすく危険。"},
+{q:"自然発火とは、物質が空気中で常温のまま自ら発熱し、その熱が蓄積して発火に至る現象をいう。",type:"○×",a:"o",ex:"自然発火の定義（動植物油のしみたウエス等が典型例）。"},
+{q:"静電気の火花放電は、点火源（着火源）となり得る。",type:"○×",a:"o",ex:"静電気火花も有効な点火源となる。"},
+{q:"完全燃焼では二酸化炭素と水が主に生成し、不完全燃焼では一酸化炭素などが生成する。",type:"○×",a:"o",ex:"酸素供給が十分か不十分かによる燃焼生成物の違い。"},
+]},
+{ch:9, title:"熱量計算", items:[
+{q:"物質1gの温度を1℃（1K）上昇させるのに必要な熱量を比熱という。",type:"○×",a:"o",ex:"比熱の定義。"},
+{q:"熱量Q〔J〕は、質量m〔g〕、比熱c〔J/(g・K)〕、温度変化ΔT〔K〕を用いて Q=mcΔT で表される。",type:"○×",a:"o",ex:"熱量計算の基本公式。"},
+{q:"水100gを10℃から30℃まで上昇させるのに必要な熱量は、水の比熱を4.2J/(g・K)とすると約8400Jである。",type:"計算",a:"calc",ex:"Q＝100×4.2×(30-10)＝100×4.2×20＝8400J。よって正しい。"},
+{q:"物質が気体から液体に変化する際に放出する熱を蒸発熱（気化熱）という。",type:"○×",a:"x",ex:"これは「凝縮熱」の説明。蒸発熱（気化熱）は液体が気体に変化する際に「吸収」する熱。"},
+]},
+{ch:10, title:"静電気", items:[
+{q:"静電気は、異なる物質同士の摩擦や接触・分離によって発生しやすい。",type:"○×",a:"o",ex:"摩擦帯電などにより発生。"},
+{q:"電気の不良導体（絶縁体）ほど静電気が蓄積しやすく、金属など導体は静電気が蓄積しにくい。",type:"○×",a:"o",ex:"導体は電荷が逃げやすく、絶縁体は電荷が留まりやすい。"},
+{q:"ガソリンなど引火性の高い液体を取り扱う際は、静電気の蓄積・放電による引火を防ぐため、容器や配管を接地（アース）することが有効である。",type:"○×",a:"o",ex:"接地（アース）は静電気対策の基本。"},
+{q:"湿度が高い環境では、静電気は蓄積しにくくなる傾向がある。",type:"○×",a:"o",ex:"湿度が高いと水分を通じて電荷が放電しやすく、静電気は蓄積しにくい。"},
+]},
+];
+
+const chapterTitles = {1:"物質の状態・変化",2:"化学の基礎法則",3:"原子・分子・化学結合",4:"酸と塩基",5:"酸化と還元",6:"金属の性質",7:"有機化合物の基礎",8:"燃焼理論",9:"熱量計算",10:"静電気"};
+
+const labelMap = {o:{cls:"o correct-o",text:"解答：○（正しい）"}, x:{cls:"x correct-x",text:"解答：×（誤り）"}, calc:{cls:"calc correct-calc",text:"解答：約8400J（正しい）"}};
+
+let qCounter = 0;
+const main = document.getElementById('main');
+
+data.forEach(chapter => {
+  const section = document.createElement('div');
+  section.className = 'chapter';
+  section.dataset.chapter = chapter.ch;
+
+  const head = document.createElement('div');
+  head.className = 'chapter-head';
+  head.innerHTML = `<span class="chapter-num">第${chapter.ch}章</span><span class="chapter-title">${chapter.title}</span><span class="chapter-count">${chapter.items.length}問</span>`;
+  section.appendChild(head);
+
+  chapter.items.forEach(item => {
+    qCounter++;
+    const num = String(qCounter).padStart(2,'0');
+    const details = document.createElement('details');
+    details.className = 'card';
+    details.dataset.chapter = chapter.ch;
+
+    const summary = document.createElement('summary');
+    summary.innerHTML = `<span class="qnum">Q${num}</span><span class="qtext">${item.q}</span><span class="qtype">${item.type}</span>`;
+    details.appendChild(summary);
+
+    const lbl = labelMap[item.a];
+    const answerDiv = document.createElement('div');
+    answerDiv.className = `answer ${lbl.cls}`;
+    answerDiv.innerHTML = `<span class="ans-label ${item.a}">${lbl.text}</span><div class="explain">${item.ex}</div>`;
+    details.appendChild(answerDiv);
+
+    section.appendChild(details);
+  });
+
+  main.appendChild(section);
+});
+
+document.getElementById('countNote').textContent = `全${qCounter}問`;
+
+// フィルター
+const chips = document.querySelectorAll('.chip');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const filter = chip.dataset.filter;
+    document.querySelectorAll('.chapter').forEach(sec => {
+      if(filter === 'all' || sec.dataset.chapter === filter){
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// 全解答表示トグル
+let allOpen = false;
+document.getElementById('toggleAll').addEventListener('click', (e) => {
+  allOpen = !allOpen;
+  document.querySelectorAll('.card').forEach(d => d.open = allOpen);
+  e.target.textContent = allOpen ? '解答を全非表示' : '解答を全表示';
+});
+
+// ランダム10問
+document.getElementById('randomQuiz').addEventListener('click', () => {
+  chips.forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-filter="all"]').classList.add('active');
+  const allCards = Array.from(document.querySelectorAll('.card'));
+  allCards.forEach(c => { c.classList.add('hidden'); c.open = false; });
+  document.querySelectorAll('.chapter').forEach(sec => sec.classList.remove('hidden'));
+
+  const shuffled = allCards.sort(() => 0.5 - Math.random());
+  const picked = shuffled.slice(0, 10);
+  picked.forEach(c => c.classList.remove('hidden'));
+
+  document.querySelectorAll('.chapter').forEach(sec => {
+    const visible = sec.querySelectorAll('.card:not(.hidden)').length;
+    if(visible === 0) sec.classList.add('hidden');
+  });
+  document.getElementById('countNote').textContent = 'ランダム10問モード（「すべて」で全問表示に戻ります）';
+});
+
+document.querySelector('[data-filter="all"]').addEventListener('click', () => {
+  document.getElementById('countNote').textContent = `全${qCounter}問`;
+});
+</script>
+</body>
+</html>
